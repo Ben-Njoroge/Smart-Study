@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto py-10">
+    <h1 class="text-4xl font-extrabold text-slate-900 mb-6 text-center">Intelligent Exam Preparation</h1>
+    <div class="bg-blue-600 h-1 w-20 mx-auto mb-10"></div>
+    
+    <div class="space-y-12">
+        <section class="flex gap-6">
+            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center shrink-0 font-bold">1</div>
+            <div>
+                <h3 class="text-xl font-bold mb-2 text-slate-800">The Context Upload</h3>
+                <p class="text-slate-600 leading-relaxed">Students upload two distinct streams of data: Evaluative materials (Past Papers/Outlines) and Knowledge materials (Lecture Notes).</p>
+            </div>
+        </section>
+
+        <section class="flex gap-6">
+            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center shrink-0 font-bold">2</div>
+            <div>
+                <h3 class="text-xl font-bold mb-2 text-slate-800">The AI Merge Strategy</h3>
+                <p class="text-slate-600 leading-relaxed">Using Gemini's long-context window, the system merges multiple PDF files into master categories to preserve logical flow across chapters.</p>
+            </div>
+        </section>
+
+        <section class="flex gap-6">
+            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center shrink-0 font-bold">3</div>
+            <div>
+                <h3 class="text-xl font-bold mb-2 text-slate-800">Smart Filtering</h3>
+                <p class="text-slate-600 leading-relaxed">Our proprietary algorithm prompts the AI to act as a strict examiner, discarding any note content that doesn't map directly to the uploaded outline.</p>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

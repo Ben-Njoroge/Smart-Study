@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Study Guide - {{ unit_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <nav class="flex mb-5 text-slate-500 text-sm" aria-label="Breadcrumb">
+        <ol class="inline-flex items-center space-x-1 md:space-x-3">
+            <li><a href="{% url 'dashboard' %}" class="hover:text-blue-600">Dashboard</a></li>
+            <li><svg class="w-4 h-4 mx-1" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg></li>
+            <li class="text-slate-800 font-medium">{{ unit_name }}</li>
+        </ol>
+    </nav>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-8 border-b border-slate-100 bg-slate-50/50">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">AI Analysis Complete</span>
+                    <h1 class="text-3xl font-extrabold text-slate-900 mt-2">{{ unit_name }}</h1>
+                    <p class="text-slate-500 mt-1 flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        Generated on {{ session.created_at|date:"F j, Y" }}
+                    </p>
+                </div>
+                
+                <div class="flex flex-wrap gap-3">
+                    {% if session.id %}
+                    <a href="{% url 'download_summary_pdf' session_id=session.id %}" 
+                       download="{{ unit_name }}_Study_Guide.pdf"
+                       class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white bg-green-600 rounded-xl hover:bg-green-700 transition-all shadow-sm active:scale-95">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Download PDF Guide
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 lg:p-12 bg-white">
+            <div id="summary-content" class="prose prose-slate lg:prose-lg max-w-none prose-headings:text-slate-900 prose-strong:text-blue-700 prose-headings:font-bold prose-p:leading-relaxed">
+                {{ summary|linebreaks }}
+            </div>
+        </div>
+
+        <div class="px-8 py-4 bg-slate-50 border-t border-slate-100 text-center">
+            <p class="text-slate-400 text-xs italic italic">
+                This study guide was intelligently filtered. Only lecture content matching your specific course objectives or past papers was included.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple script to handle IDM/Download bypass logic
+    const dlBtn = document.querySelector('a[download]');
+    if (dlBtn) {
+        dlBtn.addEventListener('click', () => console.log("Native download started."));
+    }
+</script>
+{% endblock %}
